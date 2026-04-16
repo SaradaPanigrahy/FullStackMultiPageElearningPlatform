@@ -1,0 +1,45 @@
+@model List<Course>
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb custom-breadcrumb">
+
+        <li class="breadcrumb-item">
+            <a href="/Home/Dashboard">Home</a>
+        </li>
+
+        <li class="breadcrumb-item active fw-bold">
+            Explore Courses
+        </li>
+
+    </ol>
+</nav>
+
+<h2>Explore Courses</h2>
+
+<table class="table">
+
+@foreach (var c in Model)
+{
+    var enrolled = c.Enrollments.Any(e => e.UserId == ViewBag.UserId);
+
+<tr>
+<td>@c.Title</td>
+<td>@c.TutorName</td>
+<td>@c.Lessons.Count</td>
+
+<td>
+@if (!enrolled)
+{
+    <a href="/Student/Enroll?courseId=@c.CourseId"
+       class="btn btn-success">Enroll</a>
+}
+else
+{
+    <a href="/Student/Resume/@c.CourseId"
+       class="btn btn-primary">View</a>
+}
+</td>
+</tr>
+}
+
+</table>

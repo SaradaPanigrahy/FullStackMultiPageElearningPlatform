@@ -1,0 +1,45 @@
+@model List<Enrollment>
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb custom-breadcrumb">
+
+        <li class="breadcrumb-item">
+            <a href="/Home/Dashboard">Home</a>
+        </li>
+
+        <li class="breadcrumb-item active fw-bold">
+            MyCourses
+        </li>
+
+    </ol>
+</nav>
+
+<h2>My Courses</h2>
+
+<div class="row">
+
+@foreach (var e in Model)
+{
+    <div class="col-md-3">
+        <div class="card p-3 mb-3 shadow">
+
+            <h5>@e.Course!.Title</h5>
+            <p>@e.Course.TutorName</p>
+
+            <div class="progress mb-2">
+                <div class="progress-bar bg-success"
+                     style="width:@e.Progress%">
+                    @e.Progress%
+                </div>
+            </div>
+
+            <a href="/Student/Resume/@e.CourseId"
+               class="btn btn-primary">
+                Resume
+            </a>
+
+        </div>
+    </div>
+}
+
+</div>

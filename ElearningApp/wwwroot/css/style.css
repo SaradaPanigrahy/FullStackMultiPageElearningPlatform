@@ -1,0 +1,137 @@
+body {
+    background: #f8f9fa;
+    font-family: Arial;
+}
+
+.auth-container {
+    width: 400px;
+    margin: 100px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+.auth-title {
+    text-align: center;
+    color: brown;
+    margin-bottom: 20px;
+}
+
+.auth-btn {
+    width: 100%;
+}
+
+main {
+    padding-bottom: 100px;
+}
+
+#nav .navbar-brand{
+font-size: 1.8rem;
+font-weight: bold;
+color: #0e9d3e;
+padding: 8px 15px;
+margin-right: 20px;
+margin-left: 10px;
+transition: 0.3s;
+}
+
+#nav .navbar-brand:hover{
+color: #0f7939;
+transform: scale(1.05);
+}
+#nav .form-control{
+border-radius: 20px;
+padding: 6px 15px;
+width: 350px;
+transition: 0.3s;
+}
+
+#nav .form-control:focus{
+box-shadow: 0 0 6px rgba(12, 119, 37, 0.5);
+border-color:#0e9d3e;
+}
+#nav .btn-outline-success{
+border-radius: 20px;
+padding: 6px 15px;
+margin-left: 5px;
+transition: 0.3s;
+font-size: 1.5rem;
+}
+
+#nav .btn-outline-success:hover{
+background-color:#0e9d3e;
+border-color:#0e9d3e;
+color:white;
+}
+#nav .nav-link{
+padding:10px 15px;
+margin:0 5px;
+font-weight:500;
+border-radius:6px;
+transition:0.3s;
+font-size: 1.5rem;
+color: #0e9d3e;
+}
+#nav .nav-link:hover{
+background-color:#0e9d3e;
+color:white !important;
+}
+#nav .fa-circle-user{
+margin-left:10px;
+transition:0.3s;
+color:rgb(9, 75, 37);
+font-size: 2rem;
+}
+#nav .fa-circle-user:hover{
+    background-color:#0e9d3e;
+    color: white !important;
+}
+#nav .navbar-nav{
+margin-left:30px;
+}
+.img-fluid{
+    height: 550px;
+    width: 100%;
+}
+.about{
+    padding: 10px;margin: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.about button{
+    color: #0f7939;
+    box-shadow: 0 0 6px rgba(12, 119, 37, 0.5);
+    border-color:#0e9d3e; 
+    border-radius: 8px;
+    padding: 6px 15px;
+    font-size: large;
+    transition: 0.3s;
+}
+.about button:hover{
+background-color:#0e9d3e;
+border-color:#0e9d3e;
+color:white;
+}
+
+
+/*Manage course page*/
+
+.breadcrumb.custom-breadcrumb {
+    margin: 10px 0;
+    background: transparent;
+}
+
+.breadcrumb.custom-breadcrumb .breadcrumb-item a {
+    text-decoration: none;
+    color: #0e9d3e !important;
+    font-weight: 500;
+    font-size: 1.3rem;
+}
+
+.breadcrumb.custom-breadcrumb .breadcrumb-item.active {
+    color: #0f7939 !important;
+    font-weight: 600;
+    font-size: 1.3rem;
+}

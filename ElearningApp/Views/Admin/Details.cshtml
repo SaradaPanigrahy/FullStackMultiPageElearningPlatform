@@ -1,0 +1,78 @@
+@model Course
+
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb custom-breadcrumb">
+
+        <li class="breadcrumb-item">
+            <a href="/Home/Dashboard">Home</a>
+        </li>
+         <li class="breadcrumb-item">
+            <a href="/Admin/Courses">Manage Courses</a>
+        </li>
+
+        <li class="breadcrumb-item active fw-bold">
+            Details
+        </li>
+
+    </ol>
+</nav>
+<h2>@Model.Title</h2>
+<p><b>Tutor:</b> @Model.TutorName</p>
+
+<hr />
+
+<!-- LESSON SECTION -->
+<h3>Lessons</h3>
+
+<a href="/Admin/AddLesson?courseId=@Model.CourseId" class="btn btn-success mb-2">
++ Add Lesson
+</a>
+
+<table class="table">
+<tr>
+<th>Title</th>
+<th>Order</th>
+</tr>
+
+@foreach(var l in Model.Lessons)
+{
+<tr>
+<td>@l.OrderIndex</td>
+<td>@l.Title</td>
+
+</tr>
+}
+</table>
+
+<hr />
+
+<!-- QUIZ SECTION -->
+<h3>Quizzes</h3>
+
+<a href="/Admin/AddQuiz?courseId=@Model.CourseId" class="btn btn-primary mb-2">
++ Add Quiz
+</a>
+
+@{
+    int i = 1;
+}
+
+@foreach(var q in Model.Quizzes)
+{
+<div class="card p-3 mb-2">
+
+<h5>Quiz @i : @q.Title</h5>
+
+<a href="/Admin/QuizDetails/@q.QuizId" class="btn btn-warning btn-sm">
+View Questions
+</a>
+
+<a href="/Admin/AddQuestion?quizId=@q.QuizId" class="btn btn-success btn-sm">
+Add Question
+</a>
+
+</div>
+
+i++;
+}

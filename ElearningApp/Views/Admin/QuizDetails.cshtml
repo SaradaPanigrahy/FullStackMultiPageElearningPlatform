@@ -1,0 +1,42 @@
+@model Quiz
+
+<link rel="stylesheet" href="~/css/style.css">
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb custom-breadcrumb">
+
+        <li class="breadcrumb-item">
+            <a href="/Home/Dashboard">Home</a>
+        </li>
+         <li class="breadcrumb-item">
+            <a href="/Admin/Courses">Manage Courses</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="/Admin/Details/@Model.CourseId">Details</a>
+        </li>
+
+        <li class="breadcrumb-item active fw-bold">
+            Quiz Details
+        </li>
+
+    </ol>
+</nav>
+<h2>@Model.Title</h2>
+
+<a href="/Admin/AddQuestion?quizId=@Model.QuizId" class="btn btn-success mb-2">
++ Add Question
+</a>
+
+<table class="table table-bordered">
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+
+@foreach(var q in Model.Questions)
+{
+<tr>
+<td>@q.QuestionText</td>
+<td>@q.CorrectAnswer</td>
+</tr>
+}
+</table>

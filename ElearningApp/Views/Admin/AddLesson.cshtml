@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb custom-breadcrumb">
+
+        <li class="breadcrumb-item">
+            <a href="/Home/Dashboard">Home</a>
+        </li>
+         <li class="breadcrumb-item">
+            <a href="/Admin/Courses">Manage Courses</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="/Admin/Details/@ViewBag.CourseId">Details</a>
+        </li>
+
+        <li class="breadcrumb-item active fw-bold">
+            Add Lesson
+        </li>
+
+    </ol>
+</nav>
+<h2>Add Lesson</h2>
+
+<form method="post">
+
+<input type="hidden" name="CourseId" value="@ViewBag.CourseId" />
+
+<input name="Title" class="form-control mb-2" placeholder="Lesson Title" />
+
+<textarea name="Content" class="form-control mb-2" placeholder="Content"></textarea>
+
+<input name="OrderIndex" type="number" class="form-control mb-2" placeholder="Order" />
+
+<button class="btn btn-success">Save</button>
+
+</form>

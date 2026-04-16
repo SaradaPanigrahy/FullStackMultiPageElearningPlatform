@@ -1,0 +1,121 @@
+@model List<Quiz>
+
+@{
+    ViewData["Title"] = "Quizzes";
+    var attempts = ViewBag.Attempts as List<QuizAttempt>;
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb custom-breadcrumb">
+        <li class="breadcrumb-item">
+            <a href="/Home/Dashboard">Home</a>
+        </li>
+        <li class="breadcrumb-item active fw-bold">
+            Quizzes
+        </li>
+    </ol>
+</nav>
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">My Quizzes</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No quizzes available. Enroll in courses to access quizzes.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+
+                <thead class="table-success">
+                    <tr>
+                        <th>Quiz</th>
+                        <th>Course</th>
+                        <th>Questions</th>
+                        <th>Status</th>
+                        <th>Last Score</th>
+                        <th>Last Attempt</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var q in Model)
+                    {
+                        var lastAttempt = attempts?
+                            .Where(a => a.QuizId == q.QuizId)
+                            .OrderByDescending(a => a.AttemptDate)
+                            .FirstOrDefault();
+
+                        <tr>
+                            <td>@q.Title</td>
+                            <td>@q.Course?.Title</td>
+                            <td>@q.Questions.Count</td>
+
+                            <td>
+                                @if (lastAttempt == null)
+                                {
+                                    <span class="badge bg-secondary">Not Attempted</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">Attempted</span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (lastAttempt != null)
+                                {
+                                    @lastAttempt.Score
+                                }
+                                else
+                                {
+                                    <span class="text-muted">-</span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (lastAttempt != null)
+                                {
+                                    @lastAttempt.AttemptDate.ToString("dd MMM yyyy HH:mm")
+                                }
+                                else
+                                {
+                                    <span class="text-muted">-</span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (lastAttempt == null)
+                                {
+                                    <a href="/Student/StartQuiz/@q.QuizId"
+                                       class="btn btn-primary btn-sm">
+                                        Start Quiz
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a href="/Student/StartQuiz/@q.QuizId"
+                                       class="btn btn-warning btn-sm">
+                                        Retake
+                                    </a>
+
+                                    <a href="/Student/QuizResult/@q.QuizId"
+                                       class="btn btn-info btn-sm">
+                                        Show Result
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    }
+
+</div>

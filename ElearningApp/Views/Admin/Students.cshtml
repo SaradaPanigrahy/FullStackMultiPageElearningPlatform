@@ -1,0 +1,37 @@
+@model List<Enrollment>
+
+<h2>Students & Enrollments</h2>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Student Name</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>Enrolled On</th>
+            <th>Progress</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.User?.FullName</td>
+                <td>@e.User?.Email</td>
+                <td>@e.Course?.Title</td>
+                <td>@e.EnrolledAt.ToShortDateString()</td>
+                <td>
+                    <div class="progress">
+                        <div class="progress-bar"
+                             style="width:@e.Progress%">
+                            @e.Progress%
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>

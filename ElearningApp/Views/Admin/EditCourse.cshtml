@@ -1,0 +1,17 @@
+@model Course
+
+<h2>Edit Course</h2>
+
+<form method="post">
+
+<input type="hidden" name="CourseId" value="@Model.CourseId" />
+
+<input name="Title" value="@Model.Title" class="form-control mb-2" />
+
+<textarea name="Description" class="form-control mb-2">@Model.Description</textarea>
+
+<input name="TutorName" value="@Model.TutorName" class="form-control mb-2" />
+
+<button class="btn btn-success">Update</button>
+
+</form>

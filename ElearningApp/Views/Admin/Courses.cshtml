@@ -1,0 +1,57 @@
+@model List<Course>
+
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb custom-breadcrumb">
+
+        <li class="breadcrumb-item">
+            <a href="/Home/Dashboard">Home</a>
+        </li>
+
+        <li class="breadcrumb-item active fw-bold">
+            Manage Courses
+        </li>
+
+    </ol>
+</nav>
+<h2>Manage Courses</h2>
+
+<a href="/Admin/AddCourse" class="btn btn-success mb-3">Add Course</a>
+
+<table class="table table-hover mt-3">
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Tutor</th>
+<th>CreatedBy</th>
+<th>Lessons</th>
+<th>Quizzes</th>
+<th>Actions</th>
+</tr>
+
+@foreach(var c in Model)
+{
+<tr>
+<td>@c.CourseId</td>
+<td>@c.Title</td>
+<td>@c.TutorName</td>
+<td>@c.User?.FullName</td>
+<td>@c.Lessons.Count</td>
+<td>@c.Quizzes.Count</td>
+
+<td>
+<a href="/Admin/Details/@c.CourseId" class="btn btn-info btn-sm">
+Manage
+</a>
+
+<a href="/Admin/EditCourse/@c.CourseId" class="btn btn-warning btn-sm">
+Edit
+</a>
+
+<a href="/Admin/DeleteCourse/@c.CourseId" class="btn btn-danger btn-sm">
+Delete
+</a>
+</td>
+</tr>
+}
+</table>

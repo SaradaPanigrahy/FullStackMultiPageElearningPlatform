@@ -1,0 +1,44 @@
+@model List<QuizAttempt>
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb custom-breadcrumb">
+        <li class="breadcrumb-item">
+            <a href="/Home/Dashboard">Home</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="/Student/Quizzes">Quizzes</a>
+        </li>
+        <li class="breadcrumb-item active fw-bold">
+            Results
+        </li>
+    </ol>
+</nav>
+<h3>Quiz Results</h3>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">
+        No attempts found.
+    </div>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Score</th>
+                <th>Attempt Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var a in Model)
+            {
+                <tr>
+                    <td>@a.Score%</td>
+                    <td>@a.AttemptDate</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

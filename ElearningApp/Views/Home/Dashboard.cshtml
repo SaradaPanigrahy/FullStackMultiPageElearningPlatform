@@ -1,0 +1,100 @@
+@{
+    var role = ViewBag.Role as string;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<header>
+<nav class="navbar navbar-expand-lg fixed-top navbar-light bg-light border-bottom box-shadow mb-3" id="nav">
+<div class="container-fluid">
+
+<a class="navbar-brand" href="/Home/Dashboard">EGrow</a>
+
+<button class="navbar-toggler ms-auto" data-bs-toggle="collapse" data-bs-target="#navbar">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navbar">
+
+<form class="d-flex mx-auto">
+<input class="form-control me-2" placeholder="Search">
+<button class="btn btn-outline-success">Search</button>
+</form>
+
+<ul class="navbar-nav ms-auto">
+
+@if(role == "Student")
+{
+    <li class="nav-item">
+        <a class="nav-link" href="/Student/Explore">Explore Courses</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="/Student/Overview">Overview</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="/Student/Quizzes">Quizzes</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="/Student/MyCourses">My Courses</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="/Student/Profile">
+            <i class="fa-solid fa-circle-user" style="font-size:2rem"></i>
+        </a>
+    </li>
+}
+
+@if(role == "Admin")
+{
+    <li class="nav-item"><a class="nav-link" href="/Admin/Courses">Manage Courses</a></li>
+    <li class="nav-item"><a class="nav-link" href="/Admin/Students">Students</a></li>
+}
+
+
+
+<li class="nav-item">
+<a class="nav-link text-danger" href="/Account/Logout">Logout</a>
+</li>
+
+</ul>
+
+</div>
+</div>
+</nav>
+</header>
+
+<main>
+
+<img src="/images/e-learning.png" class="img-fluid" />
+
+<div class="about text-center mt-3">
+<h1 style="color:brown;">Learn Skills That Matters</h1>
+<h3>Gain real-world job ready skills</h3>
+
+@if(role == "Student")
+{
+<button onclick="location.href='/Student/Explore'">Get Started</button>
+}
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
